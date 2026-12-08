@@ -13,7 +13,8 @@ AppLauncherBackend::AppLauncherBackend() { parseAppList(); }
 void AppLauncherBackend::parseAppList() {
   const string directories[] = {
       "/usr/share/applications/", "/usr/local/share/applications",
-      string(getenv("HOME")) + "/.local/share/applications"};
+      string(getenv("HOME")) + "/.local/share/applications",
+      "/var/lib/flatpak/exports/share/applications"};
   for (string path : directories)
     for (const fs::directory_entry& entry : fs::directory_iterator(path)) {
       if (entry.is_regular_file() && entry.path().extension() == ".desktop") {

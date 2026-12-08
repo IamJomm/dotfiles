@@ -1,4 +1,5 @@
-hl.window_rule({ match = { class = "kitty|firefox|zen" }, opacity = 0.8 })
+hl.window_rule({ match = { class = "kitty|firefox|app.zen_browser.zen|open-webui" }, opacity = 0.8 })
+hl.window_rule({ match = { class = "kitty" }, fullscreen_state = 0 })
 hl.window_rule({ match = { title = ".*(YouTube|.png|.jpg|.jpeg|.webp|.webm|.mp4|.gif).*" }, opacity = 1 })
 
 hl.layer_rule({

@@ -16,16 +16,13 @@ local mainMod = "SUPER"
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("qs ipc call quickSettings toggle"))
 hl.bind(mainMod .. " + X", hl.dsp.exec_cmd("qs ipc call lockScreen lock"))
 hl.bind(mainMod .. " + SHIFT + X", hl.dsp.exec_cmd("qs ipc call powerMenu toggle"))
-hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("sh ~/.config/rofi/tools.sh")) --will be replaced later
-hl.bind(
-	mainMod .. " + V",
-	hl.dsp.exec_cmd("pkill rofi || cliphist list | rofi -dmenu -p 'Clipboard:'| cliphist decode | wl-copy")
-) --will be replaced later
+--hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("sh ~/.config/rofi/tools.sh")) will be replaced later
+hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("qs ipc call clipboard toggle"))
 
 --Programs
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd("kitty"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("kitty yazi"))
-hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd("pkill rofi || rofi -show drun")) --will be replaced later
+hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd("qs ipc call appLauncher toggle"))
 
 --Screenshots
 hl.bind("Print", hl.dsp.exec_cmd('grim ~/Pictures/Screenshots/"$(date +%c)".png'))
@@ -113,4 +110,8 @@ hl.bind(
 	)
 )
 
-hl.bind(mainMod .. " + U", hl.dsp.exec_cmd("qs ipc call appLauncher toggle")) --test
+hl.bind(mainMod .. " + U", hl.dsp.exec_cmd("pkill rofi || rofi -show drun")) --test
+hl.bind(
+	mainMod .. " + B",
+	hl.dsp.exec_cmd("pkill rofi || cliphist list | rofi -dmenu -p 'Clipboard:'| cliphist decode | wl-copy")
+) --test
