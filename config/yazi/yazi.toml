@@ -12,7 +12,7 @@ image = [
   { desc = "show EXIF", run = "exiftool %s | less", block = true},
 ]
 edit = [
-  { desc = "Neovim", run = "nvim %s", block = true },
+  { desc = "Vis", run = "vis %s", block = true },
 ]
 open = [
 	{ run = "xdg-open %s", desc = "Open" },
